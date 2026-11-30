@@ -94,12 +94,12 @@ public class Museo {
 
                     IO.print(" \n \n  ORARIO " + tempoAttuale.format(formatter) + "   \n ");
 
-                    String scelta = IO.readln("scegliere ciò che si vuole fare tra:\n 1)visualizzare Sale e CONTENUTo\n 2)  vedere tutti gli eventi caricati dall'avvio del programma\n 3) far PASSARE il tempo  \n 0)ESCI");
+                    String scelta = IO.readln("scegliere ciò che si vuole fare tra:\n 1) Visualizzare Sale e Contenuto \n 2) Vedere tutti gli eventi caricati dall'avvio del programma \n 3) far passare il tempo  \n 0) ESCI \n Cosa vuoi fare? ");
 
 
                     if (scelta.equals("3")) {
 
-                        String ore_passate_str = IO.readln("quante ore vuoi fare passare da 1 a 24 ");
+                        String ore_passate_str = IO.readln("quante ore vuoi fare passare da 1 a 24?  ");
                         int ore_passate = Integer.parseInt(ore_passate_str);
                         IO.println("\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n");
                         IO.println("-----------------------RIASSUNTO DELLE ORE----------------------- \n");
@@ -142,7 +142,7 @@ public class Museo {
 
                     if (scelta.equals("4")) {
                         boolean operaTrovata=false;
-                        String operaDaCercare=IO.readln("che opera vuoi cercare? inserisci il nome").toLowerCase().trim();
+                        String operaDaCercare=IO.readln("Che opera vuoi cercare? (inserisci il nome) ").toLowerCase().trim();
                         for (int i = 0; i < listaSale.size(); i++) {
                             Sala salaDaScorrere=listaSale.get(i);
                             try {
@@ -169,7 +169,7 @@ public class Museo {
 
 
         } catch (IllegalArgumentException e) {
-            IO.println("non c'erano abbastanza opere per gli eventi  RIFAI CON piu opere");
+            IO.println("non c'erano abbastanza opere per gli eventi riptova con più opere");
         }
     }//FINE TURNO
 
