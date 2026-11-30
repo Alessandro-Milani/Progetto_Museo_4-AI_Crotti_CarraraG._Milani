@@ -62,23 +62,20 @@ public class Evento {
     }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    public void Restauro (Opera Ope){
+        Random Random = new Random();
+        int Post_Restauro = Random.nextInt(80, 100);
+        Ope.setGradazione(Post_Restauro);
 
     }
+}
+
+
+
+
+
+
+
 
 
 

@@ -81,9 +81,9 @@ public class Sala {
     @Override
     public String toString() {
 
-        String testo = " numero sala: " + this.n_sala
-                + "\n capienza attuale: " + opere.size()
-                + "\n capienza massima: " + this.capienzaMax + "\n";
+        String testo = " Sala numero  " + this.n_sala
+                + "\n Capienza attuale: " + opere.size()
+                + "\n Capienza massima: " + this.capienzaMax + "\n";
 
         for (int i = 0; i < opere.size(); i++) {
             testo = testo + " " + (i+1)+") "+opere.get(i).getIdOpera() + " - " +opere.get(i).getTitolo() + "\n";
