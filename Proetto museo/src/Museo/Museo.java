@@ -1,7 +1,6 @@
 package Museo;
 
 import java.time.LocalDateTime;
-import java.util.Locale;
 import java.util.Random;
 import java.util.ArrayList;
 import java.time.format.DateTimeFormatter;
@@ -13,6 +12,9 @@ public class Museo {
     public static void main(String[] args) {
 
         ArrayList<Sala> listaSale = new ArrayList<>();
+        ArrayList<Evento> EventiGiornata = new ArrayList<>();
+
+        Log Registro =new Log();
 
         LocalDateTime inizio = LocalDateTime.now();
         LocalDateTime tempoAttuale = LocalDateTime.now();
@@ -184,7 +186,18 @@ public class Museo {
                         }
                     }
 
+                    if (scelta.equals("2")) {
+                        IO.println("\n -------- Registro degli eventi --------");
+                        for (int i = 0; i < EventiGiornata.toArray().length; i++) {
 
+                            Evento ogg = EventiGiornata.get(i);
+                            Registro.AggiungiEvento(ogg.getNome(), ogg.getInizio());
+
+                        }
+                        IO.println(Registro.toString());
+
+
+                    }
 
                     if (scelta.equals("3")) {
 
@@ -200,21 +213,27 @@ public class Museo {
 
                                 int casualitaEvento = random.nextInt(100);
                                 if (casualitaEvento >= 1 && casualitaEvento <= 2) {
-                                    Evento e1 = new Evento("incendio", tempoAttuale, tempoAttuale.plusHours(5));
+                                    Evento e1 = new Evento("Incendio", tempoAttuale, tempoAttuale.plusHours(5));
                                     e1.danneggiamento(listaSale);
                                     tempoAttuale = tempoAttuale.plusHours(7);
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e1.getNome());
+                                    EventiGiornata.add(e1);
+
                                 } else if (casualitaEvento >= 3 && casualitaEvento <= 4) {
                                     Evento e2 = new Evento("alluvione", tempoAttuale, tempoAttuale.plusHours(2));
                                     e2.danneggiamento(listaSale);
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e2.getNome());
                                     tempoAttuale = tempoAttuale.plusHours(2);
+                                    EventiGiornata.add(e2);
 
                                 } else if (casualitaEvento >= 5 && casualitaEvento <= 6) {
                                     Evento e3 = new Evento("furto", tempoAttuale, tempoAttuale.plusHours(1));
                                     e3.rimozione(listaSale);
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e3.getNome());
                                     tempoAttuale = tempoAttuale.plusHours(1);
+                                    EventiGiornata.add(e3);
+
+
                                 } else {
                                     IO.println(tempoAttuale.format(formatter) + "   -");
                                 }
@@ -222,6 +241,9 @@ public class Museo {
                                 tempoAttuale = tempoAttuale.plusHours(1);
 
                             }
+
+
+
 
                         } else {
                             IO.println("LE ORE DEVONO ESSERE COMPRESE TRA 1 e 24");

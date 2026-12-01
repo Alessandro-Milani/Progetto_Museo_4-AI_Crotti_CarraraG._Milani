@@ -61,6 +61,13 @@ public class Evento {
         return this.nome;
     }
 
+    public LocalDateTime getInizio() {
+        return this.inizio;
+    }
+
+    public LocalDateTime getFine() {
+        return this.fine;
+    }
 
     public void Restauro (Opera Ope){
         Random Random = new Random();
