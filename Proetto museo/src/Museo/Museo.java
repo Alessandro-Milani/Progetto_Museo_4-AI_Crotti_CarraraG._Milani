@@ -8,14 +8,15 @@ import java.time.Year;
 
 public class Museo {
 
-    //DATA PERSONALIZZ trovabile dalla doc.            LocalDateTime var = LocalDateTime.of(2026,6,20,15,w30);
+    //DATA PERSONALIZZ trovabile dalla doc. LocalDateTime var = LocalDateTime.of(2026,6,20,15,w30);
     public static void main(String[] args) {
 
         ArrayList<Sala> listaSale = new ArrayList<>();
         ArrayList<Evento> EventiGiornata = new ArrayList<>();
 
-        Log Registro =new Log();
-
+        Log Registro = new Log();
+        int Scelta_Sala = -1;
+        int Scelta_Opera = -1;
         LocalDateTime inizio = LocalDateTime.now();
         LocalDateTime tempoAttuale = LocalDateTime.now();
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -74,7 +75,7 @@ public class Museo {
             sala1.cercaOpera("ooo");
 
         } catch (IllegalArgumentException e) {
-            IO.println("hai fatto un errorino da qualche parte");
+            IO.println("hai fatto un errorino da qualche parte nell'inizializzazione delle opere");
         }
 
         //INIZIO PROG E FINE INIZZ
@@ -82,7 +83,7 @@ public class Museo {
 
 
         //AGGIUNGERE A LOF INIZIO PROGRAMMA
-        try {
+
 
 
             while (tempoAttuale.isBefore(fineTurno) && esci == false) {
@@ -96,7 +97,7 @@ public class Museo {
 
                     IO.print(" \n ORARIO " + tempoAttuale.format(formatter) + "   \n ");
 
-                    String scelta = IO.readln("1) Visualizzare Sale e Contenuto \n 2) Vedere tutti gli eventi caricati dall'avvio del programma \n 3) far passare il tempo  \n 0) ESCI \n Cosa vuoi fare? ").trim();
+                    String scelta = IO.readln("1) Visualizzare Sale e Contenuto \n 2) Vedere tutti gli eventi caricati dall'avvio del programma \n 3) far passare il tempo  \n 4) Cerca opera per nome \n 0) ESCI \n Cosa vuoi fare? ").trim();
 
                     if (scelta.equals("1")){
                         boolean UscitaSelezione = false;
@@ -107,9 +108,14 @@ public class Museo {
                             for (int i = 0; i < Num_sale; i++) {
                                 IO.println(listaSale.get(i));
                             }
+                            try {
+                                Scelta_Sala = Integer.parseInt(IO.readln("Quale sala scegli? (0 per uscire) "));
 
-                            int Scelta_Sala = Integer.parseInt(IO.readln("Quale sala scegli? (0 per uscire) "));
+                            }catch (IllegalArgumentException e){
 
+                                IO.println("Errore di inserimento");
+                                //PARTE DA RIVEDERE
+                            }
                             if (Scelta_Sala==0){ UscitaSelezione =true;}
 
                             else if (Scelta_Sala < 1 || Scelta_Sala > Num_sale) {
@@ -144,7 +150,11 @@ public class Museo {
 
                                         if (Azione.equals("1") || Azione.equals("2")) {
 
-                                            int Scelta_Opera = Integer.parseInt(IO.readln("Quale opera? "));
+                                            try {
+                                                Scelta_Opera = Integer.parseInt(IO.readln("Quale opera? "));
+
+                                            } catch (IllegalArgumentException e){ IO.println("Errore di inserimento");}
+
 
                                             if (Scelta_Opera < 1 || Scelta_Opera > opere.size()) {
 
@@ -187,13 +197,7 @@ public class Museo {
                     }
 
                     if (scelta.equals("2")) {
-                        IO.println("\n -------- Registro degli eventi --------");
-                        for (int i = 0; i < EventiGiornata.toArray().length; i++) {
-
-                            Evento ogg = EventiGiornata.get(i);
-                            Registro.AggiungiEvento(ogg.getNome(), ogg.getInizio());
-
-                        }
+                        IO.println("\n ------ REGISTRO ------ \n");
                         IO.println(Registro.toString());
 
 
@@ -240,8 +244,16 @@ public class Museo {
 
                                 tempoAttuale = tempoAttuale.plusHours(1);
 
+
+
                             }
 
+                            for (int j = 0; j < EventiGiornata.toArray().length; j++) {
+
+                                Evento ogg = EventiGiornata.get(j);
+                                Registro.AggiungiEvento(ogg.getNome(), ogg.getInizio());
+
+                            }
 
 
 
@@ -252,15 +264,14 @@ public class Museo {
                     }
 
                     if (scelta.equals("4")) {
-                        boolean operaTrovata=false;
+                        boolean operaTrovata = false;
                         String operaDaCercare=IO.readln("Che opera vuoi cercare? (inserisci il nome) ").toLowerCase().trim();
                         for (int i = 0; i < listaSale.size(); i++) {
-                            Sala salaDaScorrere=listaSale.get(i);
+                            Sala salaDaScorrere = listaSale.get(i);
                             try {
-
-
                                 Opera opera_cercata = salaDaScorrere.cercaOpera(operaDaCercare);
-                                IO.println(opera_cercata);
+                                IO.println(opera_cercata.toString());
+
                             }catch (IllegalArgumentException e) {
                                     IO.println(e.getMessage()); //MODO PER STAMPARE IL MESSAGGIO
                                 //FARE CHE SE TROVA ALLA PRIMA SALA NON DIA L'ESCEPTION PER LE ALTRE ITERAZIONI
@@ -279,9 +290,7 @@ public class Museo {
             }//FINE CICLO SI
 
 
-        } catch (IllegalArgumentException e) {
-            IO.println("non c'erano abbastanza opere per gli eventi riprova con più opere");
-        }
+
     }//FINE TURNO
 
 
