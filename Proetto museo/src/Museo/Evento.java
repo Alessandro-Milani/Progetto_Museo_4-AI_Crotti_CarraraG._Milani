@@ -38,7 +38,7 @@ public class Evento {
     }//FINE PRESA OPERA
 
 
-    public void danneggiamento(ArrayList<Sala> listasale) {
+    public Sala danneggiamento(ArrayList<Sala> listasale) {
         int nSale = listasale.size();
         Sala salacas = listasale.get(random.nextInt(nSale));
         ArrayList<Opera> listaOpere = salacas.getOpere();
@@ -52,11 +52,15 @@ public class Evento {
                 if (gradazione_att <= 0) {
                     listaOpere.remove(opera);}
                 else{opera.setGradazione(gradazione_att);}
+
             }
+
         } else {
             throw new IllegalArgumentException("non c'erano opere nella sala che potevano essere colpite dall'evento");
         }
+        return salacas;
     }
+
     public String getNome(){
         return this.nome;
     }

@@ -218,22 +218,22 @@ public class Museo {
                                 int casualitaEvento = random.nextInt(100);
                                 if (casualitaEvento >= 1 && casualitaEvento <= 2) {
                                     Evento e1 = new Evento("Incendio", tempoAttuale, tempoAttuale.plusHours(5));
-                                    e1.danneggiamento(listaSale);
+                                    Sala sE=e1.danneggiamento(listaSale);
                                     tempoAttuale = tempoAttuale.plusHours(7);
-                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e1.getNome());
+                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e1.getNome()+" è stata danneggiata la SALA: "+sE.getN_sala()+"    vai a restaurare le sue opere");
                                     EventiGiornata.add(e1);
 
                                 } else if (casualitaEvento >= 3 && casualitaEvento <= 4) {
                                     Evento e2 = new Evento("alluvione", tempoAttuale, tempoAttuale.plusHours(2));
-                                    e2.danneggiamento(listaSale);
-                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e2.getNome());
+                                   Sala sE= e2.danneggiamento(listaSale);
+                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!   " + e2.getNome()+ " è stata danneggiata la SALA: "+ sE.getN_sala()+"    vai a restaurare le sue opere");
                                     tempoAttuale = tempoAttuale.plusHours(2);
                                     EventiGiornata.add(e2);
 
                                 } else if (casualitaEvento >= 5 && casualitaEvento <= 6) {
                                     Evento e3 = new Evento("furto", tempoAttuale, tempoAttuale.plusHours(1));
-                                    e3.rimozione(listaSale);
-                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e3.getNome());
+                                    Opera operaRimossa= e3.rimozione(listaSale);
+                                    IO.println(tempoAttuale.format(formatter) + "  EVENTO !!! l'opera: '"+operaRimossa.getTitolo()+"' è stata rimossa per via di un " + e3.getNome());
                                     tempoAttuale = tempoAttuale.plusHours(1);
                                     EventiGiornata.add(e3);
 
@@ -264,20 +264,21 @@ public class Museo {
                     }
 
                     if (scelta.equals("4")) {
-                        boolean operaTrovata = false;
+
                         String operaDaCercare=IO.readln("Che opera vuoi cercare? (inserisci il nome) ").toLowerCase().trim();
+                        boolean trovata=false;
                         for (int i = 0; i < listaSale.size(); i++) {
                             Sala salaDaScorrere = listaSale.get(i);
                             try {
-                                Opera opera_cercata = salaDaScorrere.cercaOpera(operaDaCercare);
-                                IO.println(opera_cercata.toString());
+                                Opera operaSelezionata = salaDaScorrere.cercaOpera(operaDaCercare);
+                                trovata=true;
+                                IO.println(operaSelezionata.toString());
 
-                            }catch (IllegalArgumentException e) {
-                                    IO.println(e.getMessage()); //MODO PER STAMPARE IL MESSAGGIO
-                                //FARE CHE SE TROVA ALLA PRIMA SALA NON DIA L'ESCEPTION PER LE ALTRE ITERAZIONI
-                                }
+                            }catch (IllegalArgumentException e){};
 
                         }
+                        if (trovata==false){IO.println("NON c'è l'opera che stai cercando nel museo");}
+                        else {IO.println(operaDaCercare);}
 
                     }
                     if (scelta.equals("0")) {
