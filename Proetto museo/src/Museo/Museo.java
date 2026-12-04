@@ -24,6 +24,11 @@ public class Museo {
         boolean esci = false;
         Random random = new Random();
 
+        final String RESET = "\u001B[0m";
+        final String ROSSO = "\u001B[31m";
+        final String VERDE = "\u001B[32m";
+        final String CIANO = "\u001B[36m";
+
         //CREAZIONE OGG
         try {
             Autore leonardo = new Autore("Leonardo da Vinci", PrimaODopoCristo.Dopo_Cristo, 1452, 1519);
@@ -72,10 +77,9 @@ public class Museo {
             listaSale.add(sala1);
             listaSale.add(sala2);
             listaSale.add(sala3);
-            sala1.cercaOpera("ooo");
 
         } catch (IllegalArgumentException e) {
-            IO.println("hai fatto un errorino da qualche parte nell'inizializzazione delle opere");
+            IO.println(ROSSO+"Hai fatto un errorino da qualche parte nell'inizializzazione delle opere"+RESET);
         }
 
         //INIZIO PROG E FINE INIZZ
@@ -91,7 +95,7 @@ public class Museo {
 
                 boolean passato = false;
 
-                IO.println("\nBENVENUTO NEL PROGRAMMA GESTIONALE DEL MUSEO");
+                IO.println(CIANO+"\nBENVENUTO NEL PROGRAMMA GESTIONALE DEL MUSEO"+RESET);
 
                 while (passato == false && esci == false) {
 
@@ -104,7 +108,7 @@ public class Museo {
                         int Num_sale = listaSale.size();
 
                         while (!UscitaSelezione) {
-
+                            IO.println("\n");
                             for (int i = 0; i < Num_sale; i++) {
                                 IO.println(listaSale.get(i));
                             }
@@ -113,7 +117,7 @@ public class Museo {
 
                             }catch (IllegalArgumentException e){
 
-                                IO.println("Errore di inserimento");
+                                IO.println(ROSSO + "Errore di inserimento"+ RESET);
                                 //PARTE DA RIVEDERE
                             }
                             if (Scelta_Sala==0){ UscitaSelezione =true;}
@@ -136,6 +140,7 @@ public class Museo {
                                     String Azione = "";
 
                                     while (!Azione.equals("0")) {
+                                        IO.println("\n");
 
                                         // Stampo le opere della sala (senza gradazione)
                                         IO.println("--------- OPERE SALA " + Sala_Scelta.getN_sala() + " ---------");
@@ -143,7 +148,7 @@ public class Museo {
                                             IO.println((i + 1) + " - " + opere.get(i));
                                         }
 
-                                        IO.println("1 - Visualizza nel dettaglio un'opera");
+                                        IO.println("\n1 - Visualizza nel dettaglio un'opera");
                                         IO.println("2 - Restaura un'opera");
                                         IO.println("0 - Torna al menu");
                                         Azione = IO.readln("Cosa vuoi fare? ");
@@ -153,7 +158,8 @@ public class Museo {
                                             try {
                                                 Scelta_Opera = Integer.parseInt(IO.readln("Quale opera? "));
 
-                                            } catch (IllegalArgumentException e){ IO.println("Errore di inserimento");}
+                                            } catch (IllegalArgumentException e){ IO.println(ROSSO+ "Errore di inserimento"+ RESET);
+                                            continue;}
 
 
                                             if (Scelta_Opera < 1 || Scelta_Opera > opere.size()) {
@@ -167,7 +173,7 @@ public class Museo {
                                                 if (Azione.equals("1")) {
 
                                                     // DETTAGLIO: qui si vede anche la gradazione
-                                                    IO.println("--------- DETTAGLIO OPERA ---------");
+                                                    IO.println("\n--------- DETTAGLIO OPERA ---------");
                                                     IO.println("ID:          " + Opera_Scelta.getIdOpera());
                                                     IO.println("Titolo:      " + Opera_Scelta.getTitolo());
                                                     IO.println("Autore:      " + Opera_Scelta.getAutore());
@@ -178,11 +184,11 @@ public class Museo {
                                                     IO.println("Gradazione:  " + Opera_Scelta.getGradazione() + "/100");
                                                     IO.println("-----------------------------------");
 
-                                                } else {
+                                                } else if (Azione.equals("2")) {
 
                                                     Evento restauro = new Evento("Restauro", java.time.LocalDateTime.now(), java.time.LocalDateTime.now());
                                                     restauro.Restauro(Opera_Scelta);
-                                                    IO.println("Opera \"" + Opera_Scelta.getTitolo() + "\" restaurata!");
+                                                    IO.println(VERDE + "Opera \"" + Opera_Scelta.getTitolo() + "\" restaurata!"+ RESET);
 
                                                 }
                                             }
