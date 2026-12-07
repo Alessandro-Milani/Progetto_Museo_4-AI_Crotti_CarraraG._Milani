@@ -28,6 +28,16 @@ public final class Controlli_String {
         }
         return Valore.trim();
     }
+
+    public static int leggiIntero(String messaggio) {
+        while (true) {
+            try {
+                return Integer.parseInt(IO.readln(messaggio).trim());
+            } catch (NumberFormatException e) {
+                IO.println("Errore di inserimento, inserisci un numero.");
+            }
+        }
+    }
 }
 
 

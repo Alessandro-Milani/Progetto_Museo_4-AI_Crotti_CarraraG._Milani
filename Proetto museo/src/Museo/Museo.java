@@ -112,14 +112,7 @@ public class Museo {
                             for (int i = 0; i < Num_sale; i++) {
                                 IO.println(listaSale.get(i));
                             }
-                            try {
-                                Scelta_Sala = Integer.parseInt(IO.readln("Quale sala scegli? (0 per uscire) "));
-
-                            }catch (IllegalArgumentException e){
-
-                                IO.println(ROSSO + "Errore di inserimento"+ RESET);
-                                //PARTE DA RIVEDERE
-                            }
+                            Scelta_Sala = Controlli_String.leggiIntero("Quale sala scegli? (0 per uscire) ");
                             if (Scelta_Sala==0){ UscitaSelezione =true;}
 
                             else if (Scelta_Sala < 1 || Scelta_Sala > Num_sale) {
@@ -155,11 +148,7 @@ public class Museo {
 
                                         if (Azione.equals("1") || Azione.equals("2")) {
 
-                                            try {
-                                                Scelta_Opera = Integer.parseInt(IO.readln("Quale opera? "));
-
-                                            } catch (IllegalArgumentException e){ IO.println(ROSSO+ "Errore di inserimento"+ RESET);
-                                            continue;}
+                                            Scelta_Opera = Controlli_String.leggiIntero("Quale opera? ");
 
 
                                             if (Scelta_Opera < 1 || Scelta_Opera > opere.size()) {
@@ -211,8 +200,7 @@ public class Museo {
 
                     if (scelta.equals("3")) {
 
-                        String ore_passate_str = IO.readln("quante ore vuoi fare passare da 1 a 24?  ");
-                        int ore_passate = Integer.parseInt(ore_passate_str);
+                        int ore_passate = Controlli_String.leggiIntero("quante ore vuoi fare passare da 1 a 24?  ");
                         IO.println("\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n");
                         IO.println("-----------------------RIASSUNTO DELLE ORE----------------------- \n");
 
@@ -260,7 +248,7 @@ public class Museo {
                                 Registro.AggiungiEvento(ogg.getNome(), ogg.getInizio());
 
                             }
-
+                            EventiGiornata.clear();
 
 
                         } else {
