@@ -28,7 +28,7 @@ public class Evento {
         int n_opere = listaOpere.size();
         if (n_opere >= 1) {
             Opera operaCas = listaOpere.get(random.nextInt(n_opere));
-            listaOpere.remove(operaCas);
+            salacas.togliOpera(operaCas);
             return operaCas;
         } else {
             throw new IllegalArgumentException("non c'erano opere nella sala che potevano essere colpite dall'evento");
@@ -44,13 +44,13 @@ public class Evento {
         ArrayList<Opera> listaOpere = salacas.getOpere();
         int n_opere = listaOpere.size();
         if (n_opere >= 1) {
-            for (int i = listaOpere.size() - 1; i >= 0; i--){ //mi andava in crash ce un opera si eliminava
+            for (int i = listaOpere.size() - 1; i >= 0; i--){
                 Opera opera = listaOpere.get(i);
                 int bruciatura = random.nextInt(50);
                 int gradazione_att = opera.getGradazione() - bruciatura;
 
                 if (gradazione_att <= 0) {
-                    listaOpere.remove(opera);}
+                   salacas.togliOpera(opera);}
                 else{opera.setGradazione(gradazione_att);}
 
             }

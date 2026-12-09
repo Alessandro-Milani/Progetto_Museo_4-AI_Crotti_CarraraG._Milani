@@ -78,7 +78,7 @@ public class Museo {
             listaSale.add(sala2);
             listaSale.add(sala3);
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             IO.println(ROSSO+"Hai fatto un errorino da qualche parte nell'inizializzazione delle opere"+RESET);
         }
 
@@ -199,7 +199,7 @@ public class Museo {
                     }
 
                     if (scelta.equals("3")) {
-
+// durante k'evento al museo non possono capitare eventi per evitare cose negative insieme"
                         int ore_passate = Controlli_String.leggiIntero("quante ore vuoi fare passare da 1 a 24?  ");
                         IO.println("\n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n");
                         IO.println("-----------------------RIASSUNTO DELLE ORE----------------------- \n");
@@ -213,7 +213,7 @@ public class Museo {
                                 if (casualitaEvento >= 1 && casualitaEvento <= 2) {
                                     Evento e1 = new Evento("Incendio", tempoAttuale, tempoAttuale.plusHours(5));
                                     Sala sE=e1.danneggiamento(listaSale);
-                                    tempoAttuale = tempoAttuale.plusHours(7);
+                                    tempoAttuale =e1.getFine();
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!" + e1.getNome()+" è stata danneggiata la SALA: "+sE.getN_sala()+"    vai a restaurare le sue opere");
                                     EventiGiornata.add(e1);
 
@@ -221,25 +221,20 @@ public class Museo {
                                     Evento e2 = new Evento("alluvione", tempoAttuale, tempoAttuale.plusHours(2));
                                    Sala sE= e2.danneggiamento(listaSale);
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!!   " + e2.getNome()+ " è stata danneggiata la SALA: "+ sE.getN_sala()+"    vai a restaurare le sue opere");
-                                    tempoAttuale = tempoAttuale.plusHours(2);
+                                    tempoAttuale = e2.getFine();
                                     EventiGiornata.add(e2);
 
                                 } else if (casualitaEvento >= 5 && casualitaEvento <= 6) {
                                     Evento e3 = new Evento("furto", tempoAttuale, tempoAttuale.plusHours(1));
                                     Opera operaRimossa= e3.rimozione(listaSale);
                                     IO.println(tempoAttuale.format(formatter) + "  EVENTO !!! l'opera: '"+operaRimossa.getTitolo()+"' è stata rimossa per via di un " + e3.getNome());
-                                    tempoAttuale = tempoAttuale.plusHours(1);
+                                    tempoAttuale = e3.getFine();
                                     EventiGiornata.add(e3);
 
 
                                 } else {
                                     IO.println(tempoAttuale.format(formatter) + "   -");
-                                }
-
-                                tempoAttuale = tempoAttuale.plusHours(1);
-
-
-
+                                }tempoAttuale = tempoAttuale.plusHours(1);
                             }
 
                             for (int j = 0; j < EventiGiornata.toArray().length; j++) {
