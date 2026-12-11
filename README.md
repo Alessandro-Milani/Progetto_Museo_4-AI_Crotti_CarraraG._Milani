@@ -37,6 +37,6 @@ Il codice sorgente si trova all'interno del package `Museo` (`Proetto museo/src/
 ## Autori
 
 Progetto realizzato da:
-- **Alessandro Milani** — [@Alessandro-Milani](https://github.com)
-- **Alessio Crotti** — [@crottialessio](https://github.com)
-- **Gabriel Carrara** — [@Joversa1](https://github.com)
+- **Alessandro Milani** — [@Alessandro-Milani](https://github.com/Alessandro-Milani)
+- **Alessio Crotti** — [@crottialessio](https://github.com/crottialessio)
+- **Gabriel Carrara** — [@Joversa1](https://github.com/Joversal1)
