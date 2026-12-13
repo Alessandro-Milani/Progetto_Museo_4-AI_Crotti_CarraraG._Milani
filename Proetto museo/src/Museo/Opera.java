@@ -15,13 +15,22 @@ public class Opera {
 
     public Opera(Year anno, Autore autore, String provenienza, TipoOpera tipologia,
                  String titolo, String idOpera, TipoCorrente corrente, int gradazione) {
-        setAnno(anno);
-        setAutore(autore);
-        setProvenienza(provenienza);
-        setTipologia(tipologia);
-        setTitolo(titolo);
-        setIdOpera(idOpera);
-        setCorrente(corrente);
+        this.anno = Controlli_Year.ControllaAnnoObbligatorio(anno);
+        if (autore == null) {
+            throw new IllegalArgumentException("L'autore non può essere null");
+        }
+        this.autore = autore;
+        this.provenienza = Controlli_String.ControllaStringaObbligatoria(provenienza, "La provenienza non può essere vuota");
+        if (tipologia == null) {
+            throw new IllegalArgumentException("La tipologia non può essere null");
+        }
+        this.tipologia = tipologia;
+        this.titolo = Controlli_String.ControllaStringaObbligatoria(titolo, "Il titolo non può essere vuoto");
+        this.idOpera = Controlli_String.ControllaStringaObbligatoria(idOpera, "L'ID opera non può essere vuoto");
+        if (corrente == null) {
+            throw new IllegalArgumentException("La corrente non può essere null");
+        }
+        this.corrente = corrente;
         this.gradazione=Controlli_Int.controlla_gradazione(gradazione);
     }
 
